@@ -269,4 +269,38 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }
 }
 </script>
+<style>
+.door-snow .flake::before{content:"";position:absolute;inset:0;background:#eefbff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:door-twinkle var(--sparkle) ease-in-out infinite alternate}
+@keyframes door-twinkle{from{opacity:.32;transform:scale(.68) rotate(0deg)}to{opacity:1;transform:scale(1.45) rotate(40deg)}}
+.door-snow .flake{position:absolute;top:-8px;width:var(--diameter);height:var(--diameter);filter:drop-shadow(0 0 2px #b9ecff);opacity:var(--alpha);animation:door-snowfall var(--duration) var(--delay) linear infinite}
+@keyframes door-snowfall{to{transform:translate(var(--drift),calc(100dvh + 16px))}}
+.door-snow{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+body.inside>.door-snow,#chapter[open]>.door-snow{display:block}
+:is(body.inside,#chapter) :is(#back,#actions button,.puzzle-card,#daily-bvb summary,#story fieldset button){position:relative;border-color:transparent!important}
+:is(body.inside,#chapter) #daily-bvb{border:0}
+:is(body.inside,#chapter) :is(#back,#actions button,.puzzle-card,#daily-bvb summary,#story fieldset button)::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:
+radial-gradient(circle,#fffbd4 1.1px,#ffc96d 1.8px,#ffcb6c55 2.6px,transparent 4px) top left/19px 8px repeat-x,
+radial-gradient(circle,#fffbd4 1.1px,#ffc96d 1.8px,#ffcb6c55 2.6px,transparent 4px) bottom right/19px 8px repeat-x,
+radial-gradient(circle,#fffbd4 1px,#ffc96d 1.6px,transparent 3.6px) left center/8px 19px repeat-y,
+radial-gradient(circle,#fffbd4 1px,#ffc96d 1.6px,transparent 3.6px) right center/8px 19px repeat-y;filter:drop-shadow(0 0 2px #efaa49)}
+@media(prefers-reduced-motion:reduce){.door-snow{display:none!important}}
+</style>
+<script>
+(()=>{
+ const layer=document.createElement('div');
+ layer.className='door-snow';
+ layer.setAttribute('aria-hidden','true');
+ (document.querySelector('dialog#chapter') || document.body).append(layer);
+ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  for (let i = 0; i < 88; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'flake';
+    flake.style.cssText = `left:${Math.random()*100}%;--diameter:${2+Math.random()*4.5}px;--alpha:${.35+Math.random()*.6};--duration:${11+Math.random()*13}s;--delay:${-Math.random()*24}s;--drift:${(Math.random()-.5)*85}px`;
+    flake.style.setProperty('--sparkle', (1.4 + Math.random() * 2.6) + 's');
+    layer.append(flake);
+  }
+}
+
+})();
+</script>
 </html>
