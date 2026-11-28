@@ -1,0 +1,44 @@
+body.inside, #chapter {
+  --fir: #102e25;
+  --deep-fir: #071e18;
+  --berry: #702b35;
+  --berry-dark: #4b202a;
+  --snow: #fffaf2;
+  --gold: #fff0d7;
+  --soft: #e2ebe3;
+  --line: #849c8b;
+  color: var(--snow);
+  background:
+    radial-gradient(ellipse at 95% 0%, #a4494a50, transparent 30rem),
+    radial-gradient(ellipse at 0% 23%, #44836943, transparent 28rem),
+    linear-gradient(156deg, var(--fir), var(--deep-fir) 72%);
+}
+body.inside { min-height: 100dvh; }
+#chapter::backdrop { background: #071e18; }
+body.inside article, #chapter .chapter-inner { border-top: 2px solid #dbada3; }
+body.inside article { padding-top: 20px; }
+#chapter .chapter-inner { padding-top: 14px; }
+body.inside #back, #chapter #back, body.inside #actions button, #chapter button {
+  background: var(--berry-dark);
+  border-color: #ba8388;
+  color: var(--snow);
+}
+#chapter .puzzle-card, #chapter .puzzle-card + .puzzle-card {
+  background: linear-gradient(125deg, var(--berry), var(--berry-dark));
+  border-color: #bb8589;
+}
+#chapter #open-story { background: linear-gradient(125deg, #265641, #183c31); border-color: #91ab95; }
+:is(body.inside, #chapter) #daily-bvb {
+  background: var(--berry-dark);
+  border-color: #bd878a;
+}
+:is(body.inside, #chapter) #daily-saying {
+  background: var(--snow);
+  border-color: #f3d6c9;
+  color: #1c3629;
+  box-shadow: 0 7px 25px #061b1538;
+}
+:is(body.inside, #chapter) #daily-saying h2 { color: #762c39; }
+:is(body.inside, #chapter) #daily-saying cite { color: #52695a; }
+#chapter button[aria-pressed=true] { background: #375a43; border-color: #c1d5b1; }
+:is(body.inside, #chapter) :is(button, summary, a):focus-visible { outline: 2px solid #ffebcc; outline-offset: 3px; }
