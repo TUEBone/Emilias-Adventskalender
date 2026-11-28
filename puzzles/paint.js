@@ -18,6 +18,12 @@ export function mountPaint(root, src, {state, save, complete}, signal) {
   const canvas = root.querySelector('#picture');
   const ctx = canvas.getContext('2d', {willReadFrequently: true});
   const viewport = root.querySelector('#viewport');
+  // Keep the drawing surface in charge of swipes, including inside the Atelier iframe.
+  viewport.style.touchAction = 'none';
+  viewport.style.overscrollBehavior = 'none';
+  viewport.addEventListener('touchmove', event => {
+    if (event.cancelable) event.preventDefault();
+  }, {passive:false, signal});
   const palette = root.querySelector('#palette');
   const picker = root.querySelector('.color-picker');
   const summary = picker.querySelector('summary');
@@ -92,7 +98,11 @@ export function mountPaint(root, src, {state, save, complete}, signal) {
     const ratio = zoomLevels[zoomIndex];
     const left = (viewport.scrollLeft + viewport.clientWidth/2) / Math.max(canvas.clientWidth,1);
     const top = (viewport.scrollTop + viewport.clientHeight/2) / Math.max(canvas.clientHeight,1);
-    canvas.style.width = `${viewport.offsetWidth * ratio}px`;
+    if (!current || !viewport.clientWidth) return;
+    // Size the window from the unzoomed image, so a landscape drawing gains
+    // vertical pan range even on the first zoom step.
+    viewport.style.height = `${viewport.clientWidth * canvas.height / canvas.width}px`;
+    canvas.style.width = `${viewport.clientWidth * ratio}px`;
     canvas.style.height = 'auto';
     if (zoomIndex === 0) {
       viewport.scrollTo(0,0);
