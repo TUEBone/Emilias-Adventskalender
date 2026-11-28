@@ -28,7 +28,17 @@ main::before{content:"";position:absolute;inset:-30px;background:center/cover ur
 @keyframes shoot{0%,10%{opacity:0;transform:translate(0,0) rotate(-26deg)}13%{opacity:.95}28%,100%{opacity:0;transform:translate(-56vw,27vw) rotate(-26deg)}}
 #scene:has(.opening) .weather{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.weather{display:none}}
-@media(orientation:portrait) and (max-width:600px){#scene{width:100vw;height:max(216.67vw,100dvh);flex:none}main{grid-template:100% / 100%;align-items:center}}</style>
+@media(orientation:portrait) and (max-width:600px){#scene{width:100vw;height:max(216.67vw,100dvh);flex:none}main{grid-template:100% / 100%;align-items:center}}
+#daily-saying[hidden], #daily-bvb[hidden] { display:none }
+#daily-saying, #daily-bvb { max-width:480px; margin:16px 0; padding:14px 17px; border:1px solid #ffffff38; border-radius:12px; }
+#daily-saying h2, #daily-bvb h3 { margin:0 0 8px; font-size:1rem }
+#daily-saying p { white-space:pre-line; margin:8px 0 0; }
+#daily-saying cite { display:block; margin-top:8px; font-size:.85rem; }
+#daily-saying img { display:block; width:auto; max-width:100%; max-height:380px; margin:10px auto 0; border-radius:8px; }
+#daily-bvb summary { cursor:pointer; font-weight:700; min-height:32px; }
+#daily-bvb h3 { margin-top:8px }
+#daily-bvb a { color:inherit; }
+</style>
 <main aria-label="Emilias Adventskalender"><div id="scene"><div class="weather" aria-hidden="true"><div class="aurora"></div><div class="meteor"></div></div></div></main>
 <label class="test"><input type="checkbox" id="test"> Testmodus</label>
 <dialog id="chapter" aria-labelledby="heading">
@@ -53,20 +63,17 @@ main::before{content:"";position:absolute;inset:-30px;background:center/cover ur
         </span>
         <span class="puzzle-arrow" aria-hidden="true">→</span>
       </button>
-      <aside class="daily-saying" id="daily-saying" aria-labelledby="daily-saying-title" hidden>
-        <h2 id="daily-saying-title">Tagesspruch</h2>
-        <p></p>
-        <cite hidden></cite>
-      </aside>
+      <details id="daily-bvb" hidden><summary>BVB-Fakt</summary><div></div></details><aside id="daily-saying" aria-labelledby="daily-saying-title" hidden><h2 id="daily-saying-title">Tagesspruch</h2></aside>
       <p id="calendar-message" role="status" hidden></p>
     </section>
     <section id="puzzle-content" hidden></section>
     <article class="story-content" id="story-content" aria-labelledby="heading" hidden></article>
   </div>
 </dialog>
+<script src="./tagesspruch.js"></script>
 <script type="module">
 import { mountPuzzle, puzzleKinds, puzzles } from './puzzles/puzzles.js';
-import { chapters, sayings } from './story-data.js';
+import { chapters } from './story-data.js';
 
 const positions = [[644,373,52],[536,488,58],[702,478,52],[634,530,40],[453,573,49],[576,612,52],[751,585,64],[419,685,49],[537,673,37],[690,685,58],[803,719,43],[452,765,70],[582,739,54],[652,775,35],[373,847,50],[545,842,52],[729,831,80],[825,853,45],[420,923,51],[608,914,36],[344,984,50],[504,982,59],[693,963,67],[433,1056,61]];
 const scene = document.querySelector('#scene');
@@ -82,15 +89,11 @@ const puzzleName = document.querySelector('#puzzle-name');
 const openStory = document.querySelector('#open-story');
 const storyPreview = document.querySelector('#story-preview');
 const storyContent = document.querySelector('#story-content');
-const dailySaying = document.querySelector('#daily-saying');
-const sayingText = dailySaying.querySelector('p');
-const sayingCredit = dailySaying.querySelector('cite');
 const message = document.querySelector('#calendar-message');
 let opened = {};
 let activeDoor;
 let activePuzzle;
 let activeStory;
-let activeSaying;
 let puzzleRequest;
 let testing = false;
 
@@ -107,7 +110,6 @@ try { opened = JSON.parse(localStorage.getItem('emilia-opened')) || {}; } catch 
 function show(number, unlocked) {
   activePuzzle = unlocked ? puzzles[number - 1] : null;
   activeStory = unlocked ? chapters[number - 1] : null;
-  activeSaying = unlocked ? sayings[number - 1] : null;
   document.querySelector('#day').textContent = number + '. Dezember';
   showDay();
   chapter.showModal();
@@ -121,18 +123,16 @@ function showDay() {
   storyContent.replaceChildren();
   storyContent.hidden = true;
   dayContent.hidden = false;
+  showDailySaying(activePuzzle?.day);
+  showDailyBvbFact(activePuzzle?.day);
   back.textContent = '← Zum Kalender';
   heading.textContent = activePuzzle ? 'Türchen ' + activePuzzle.day : 'Die Kugel schläft noch';
   message.hidden = Boolean(activePuzzle);
   message.textContent = activePuzzle ? '' : 'Diese Kugel öffnet sich am ' + document.querySelector('#day').textContent + ' 2026.';
   openPuzzle.hidden = !activePuzzle;
   openStory.hidden = !activeStory;
-  dailySaying.hidden = !activeSaying;
   if (activePuzzle) puzzleName.textContent = puzzleKinds[activePuzzle.kind] + ' · ' + activePuzzle.title;
   if (activeStory) storyPreview.textContent = activeStory.title;
-  sayingText.textContent = activeSaying?.text ?? '';
-  sayingCredit.textContent = activeSaying?.credit ?? '';
-  sayingCredit.hidden = !activeSaying?.credit;
 }
 
 openStory.addEventListener('click', () => {
