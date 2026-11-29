@@ -71,7 +71,7 @@ main::before{content:"";position:absolute;inset:-30px;background:center/cover ur
     <article class="story-content" id="story-content" aria-labelledby="heading" hidden></article>
   </div>
 </dialog>
-<script src="./tagesspruch.js"></script>
+<script src="./tuerchen-advent.js"></script><script src="./tagesspruch.js"></script>
 <script type="module">
 import { mountPuzzle, puzzleKinds, puzzles } from './puzzles/puzzles.js';
 import { chapters } from './story-data.js';
@@ -127,9 +127,10 @@ function showDay() {
   showDailySaying(activePuzzle?.day);
   showDailyBvbFact(activePuzzle?.day);
   back.textContent = '← Zum Kalender';
-  heading.textContent = activePuzzle ? 'Türchen ' + activePuzzle.day : 'Die Kugel schläft noch';
+  heading.textContent = activePuzzle ? 'Türchen ' + activePuzzle.day : 'Benimm dich';
   message.hidden = Boolean(activePuzzle);
   message.textContent = activePuzzle ? '' : 'Diese Kugel öffnet sich am ' + document.querySelector('#day').textContent + ' 2026.';
+  if (!activePuzzle) santaWarning(message);
   openPuzzle.hidden = !activePuzzle;
   openStory.hidden = !activeStory;
   if (activePuzzle) puzzleName.textContent = puzzleKinds[activePuzzle.kind] + ' · ' + activePuzzle.title;
@@ -225,10 +226,7 @@ positions.forEach(([x,y,size], index) => {
     if (activeDoor || chapter.open) return;
     const today = new Date();
     testing = test.checked;
-    if (!testing && today < new Date(2026,11,number)) {
-      show(number, false);
-      return;
-    }
+    const unlocked = testing || today >= new Date(2026,11,number);
     activeDoor = button;
     test.disabled = true;
     button.classList.add('opening');
@@ -237,12 +235,12 @@ positions.forEach(([x,y,size], index) => {
     const scale = 22;
     scene.style.transform = `translate(${(0.5-x/852)*scene.clientWidth}px,${(0.5-y/1846)*scene.clientHeight}px) scale(${scale})`;
     await pause(2010);
-    if (!testing) {
+    if (unlocked && !testing) {
       opened[number] = true;
       button.dataset.opened = '';
       try { localStorage.setItem('emilia-opened', JSON.stringify(opened)); } catch {}
     }
-    show(number, true);
+    show(number, unlocked);
   };
   scene.append(button);
 });
