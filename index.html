@@ -301,4 +301,27 @@ radial-gradient(circle,#fffbd4 1px,#ffc96d 1.6px,transparent 3.6px) right center
 
 })();
 </script>
+<style>#chor-toggle{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:50;padding:8px 12px;border:1px solid #d5b77a;border-radius:20px;background:#172a2bef;color:#fff4db;font:500 14px/1.4 system-ui;cursor:pointer}</style>
+<button type="button" id="chor-toggle" aria-pressed="false">♫ Musik einschalten</button>
+<script>
+(()=>{
+ const button=document.getElementById('chor-toggle');
+ const recording=new Audio();
+ recording.preload='none';
+ recording.src='./Chor.m4a';
+ recording.loop=true;
+ recording.volume=0.35;
+ function sync(){
+  button.setAttribute('aria-pressed',String(!recording.paused));
+  button.textContent=recording.paused?'♫ Musik einschalten':'♫ Musik ausschalten';
+ }
+ recording.addEventListener('play',sync);
+ recording.addEventListener('pause',sync);
+ button.onclick=async()=>{
+  if(!recording.paused){recording.pause();return}
+  try{await recording.play()}catch{button.textContent='Musik erneut starten'}
+ };
+ window.addEventListener('pagehide',()=>recording.pause());
+})();
+</script>
 </html>
