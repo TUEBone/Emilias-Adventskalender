@@ -233,6 +233,33 @@ const bvbFacts = [
   }
 ];
 
+const ronaldoFacts = [
+  "Ronaldo wurde nach Ronald Reagan benannt, dem Lieblingsschauspieler seines Vaters.",
+  "Als Kind nannten sie Ronaldo „kleine Biene“, weil er so schnell war.",
+  "Mit 15 Jahren wurde Ronaldo wegen einer Herzrhythmusstörung am Herzen operiert. Wenige Tage später trainierte er wieder.",
+  "Mit zwölf Jahren zog Ronaldo ohne seine Familie von Madeira nach Lissabon.",
+  "Ronaldo verzichtet auf Tattoos und hat schon oft Blut gespendet.",
+  "Schon mit zwölf Jahren spielte Ronaldo gegen 16-Jährige.",
+  "Bei Sporting Lissabon trug Ronaldo die Rückennummer 28.",
+  "Der Flughafen auf Ronaldos Heimatinsel Madeira trägt seinen Namen.",
+  "An einer kanadischen Universität beschäftigte sich ein ganzer Soziologiekurs mit Ronaldo.",
+  "Als Kind weinte Ronaldo manchmal, wenn seine Mitspieler seine Vorlagen nicht in Tore verwandelten.",
+  "Seit 2013 gibt es auf Madeira ein Museum über Ronaldos Leben und seine Karriere.",
+  "Sein „Siuuu“-Jubel entstand 2013 spontan bei einem Spiel gegen Chelsea.",
+  "Bei Ronaldos erstem Vereinswechsel als Kind bekam sein bisheriger Verein Sportausrüstung für ihn.",
+  "Ronaldo ließ sich als möglicher Knochenmarkspender registrieren.",
+  "Als Kind bewunderte Cristiano Ronaldo die brasilianischen Fußballer Ronaldo Nazário und Ronaldinho.",
+  "Ronaldo ist das jüngste von vier Kindern. Er hat einen älteren Bruder und zwei ältere Schwestern.",
+  "Sein Patenonkel erzählte, dass Ronaldo als Kind manchmal aus dem Fenster kletterte, um Fußball zu spielen.",
+  "Mit 22 Jahren veröffentlichte Ronaldo sein Buch „Moments“.",
+  "Eine von Ronaldos Urgroßmüttern stammte von den Kapverdischen Inseln.",
+  "Für seinen Dokumentarfilm begleitete ein Filmteam Ronaldo ein Jahr lang.",
+  "Ronaldos Vater kümmerte sich bei seinem ersten Verein um die Sportausrüstung.",
+  "Auf Madeira steht eine rund 3,40 Meter hohe Bronzestatue von Ronaldo.",
+  "Bei seinem ersten Ligaspiel in der Startaufstellung von Sporting erzielte Ronaldo gleich zwei Tore.",
+  "Als Kind teilte sich Ronaldo ein Schlafzimmer mit seinen drei Geschwistern."
+];
+
 function showDailyBvbFact(day) {
   const details = document.getElementById('daily-bvb');
   const entry = bvbFacts[day - 1];
@@ -250,5 +277,10 @@ function showDailyBvbFact(day) {
   link.textContent = 'Quelle beim BVB';
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  panel.append(title,text,link);
+  details.querySelector('summary').textContent = 'BVB- und Ronaldo-Fakten';
+  const ronaldoTitle = document.createElement('h3');
+  ronaldoTitle.textContent = 'Cristiano Ronaldo';
+  const ronaldoText = document.createElement('p');
+  ronaldoText.textContent = ronaldoFacts[day - 1];
+  panel.append(title,text,link,ronaldoTitle,ronaldoText);
 }
